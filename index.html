@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 전공 적합도 진단 (My Major Matcher)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fefbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts (Inter & Noto Sans KR) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2pdf.js CDN for elegant PDF report downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fefdf0 0%, #fffbeb 100%);
+            min-height: 100vh;
+        }
+        /* Custom scrollbar to match the yellow aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fefbeb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fcd34d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fbbf24;
+        }
+        /* Smooth page transition effects */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-height-screen text-slate-800 antialiased">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-amber-100 sticky top-0 z-30 transition-all duration-300">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-10 h-10 bg-gradient-to-tr from-amber-400 to-yellow-300 rounded-xl flex items-center justify-center shadow-md shadow-amber-200">
+                    <i data-lucide="graduation-cap" class="text-amber-950 w-5.5 h-5.5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base md:text-lg text-amber-950 tracking-tight leading-tight">진로 디자인 스튜디오</h1>
+                    <p class="text-xs text-amber-600 font-medium">1학년 전공 적합도 진단 시뮬레이터</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs bg-amber-50 text-amber-800 px-3 py-1.5 rounded-full font-semibold border border-amber-200/50">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600"></i>
+                <span>고교 학점제 연계</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-2xl w-full mx-auto px-4 py-6 md:py-10 flex flex-col justify-center">
+        
+        <!-- CARD CONTAINER -->
+        <div class="bg-white rounded-3xl shadow-xl shadow-amber-100/40 border border-amber-100/80 p-6 md:p-10 relative overflow-hidden transition-all duration-500">
+            <!-- Decorative Background Blob -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-100/50 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-yellow-100/40 rounded-full blur-3xl -z-10"></div>
+
+            
+            <!-- 1. INTRO STEP -->
+            <div id="step-intro" class="fade-in space-y-6 text-center">
+                <div class="inline-flex items-center justify-center p-3 bg-amber-50 rounded-2xl border border-amber-200/50 text-amber-600 mb-2">
+                    <i data-lucide="compass" class="w-8 h-8 animate-spin-slow"></i>
+                </div>
+                <div class="space-y-3">
+                    <span class="text-xs font-bold tracking-wider text-amber-600 uppercase bg-amber-100/60 px-3 py-1 rounded-full">나만의 나침반 찾기</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-snug">
+                        내가 고른 이 전공,<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-yellow-500">나와 얼마나 잘 맞을까?</span>
+                    </h2>
+                    <p class="text-slate-500 text-sm md:text-base max-w-md mx-auto leading-relaxed font-normal">
+                        1학년 때의 구체적인 전공 적합도 파악은 자신감 있는 고교 생활과 대학 입시의 든든한 초석이 됩니다. 5가지 심층 질문을 통해 나의 적합도를 진단해 보세요!
+                    </p>
+                </div>
+
+                <!-- Input Fields: Name & Grade -->
+                <div class="max-w-sm mx-auto space-y-4 bg-amber-50/50 p-5 rounded-2xl border border-amber-100">
+                    <div class="text-left">
+                        <label for="student-name" class="block text-xs font-bold text-amber-900 mb-1.5 ml-1">작성자 이름</label>
+                        <input type="text" id="student-name" placeholder="이름을 입력해 주세요" class="w-full px-4 py-2.5 rounded-xl border border-amber-200 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none text-sm transition-all bg-white" required>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="startDiagnostic()" class="group inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-amber-500 to-yellow-400 text-amber-950 font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-amber-300/40 hover:shadow-xl hover:shadow-amber-400/50 hover:from-amber-600 hover:to-yellow-500 transform hover:-translate-y-0.5 transition-all w-full md:w-auto">
+                        <span>진단 시작하기</span>
+                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. MAJOR INQUIRY STEP -->
+            <div id="step-major" class="hidden fade-in space-y-6">
+                <div class="flex justify-between items-center border-b border-amber-100 pb-4">
+                    <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">STEP 01</span>
+                    <div class="flex space-x-1">
+                        <span class="w-4 h-1.5 rounded-full bg-amber-500"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-200"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-200"></span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-800 leading-snug">탐색하고 있는 <span class="text-amber-600 underline decoration-amber-300 decoration-4 underline-offset-4">목표 전공</span>이 무엇인가요?</h3>
+                    <p class="text-slate-500 text-xs md:text-sm">현재 고민 중이거나 진학을 희망하는 학과를 선택하고 입력해주세요.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Major Category Selection -->
+                    <div>
+                        <label class="block text-xs font-bold text-amber-900 mb-2 ml-1">전공 계열 분류</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2" id="category-selector">
+                            <button onclick="selectCategory('인문/어문', this)" class="category-btn py-3 px-3 rounded-xl border border-amber-100 hover:border-amber-300 hover:bg-amber-50/50 text-xs md:text-sm font-medium transition-all text-slate-700 flex flex-col items-center justify-center space-y-1.5">
+                                <i data-lucide="book-open" class="w-5 h-5 text-amber-500"></i>
+                                <span>인문/어문 계열</span>
+                            </button>
+                            <button onclick="selectCategory('사회과학', this)" class="category-btn py-3 px-3 rounded-xl border border-amber-100 hover:border-amber-300 hover:bg-amber-50/50 text-xs md:text-sm font-medium transition-all text-slate-700 flex flex-col items-center justify-center space-y-1.5">
+                                <i data-lucide="users" class="w-5 h-5 text-amber-500"></i>
+                                <span>사회과학 계열</span>
+                            </button>
+                            <button onclick="selectCategory('자연과학', this)" class="category-btn py-3 px-3 rounded-xl border border-amber-100 hover:border-amber-300 hover:bg-amber-50/50 text-xs md:text-sm font-medium transition-all text-slate-700 flex flex-col items-center justify-center space-y-1.5">
+                                <i data-lucide="flask-conical" class="w-5 h-5 text-amber-500"></i>
+                                <span>자연과학 계열</span>
+                            </button>
+                            <button onclick="selectCategory('공학/기술', this)" class="category-btn py-3 px-3 rounded-xl border border-amber-100 hover:border-amber-300 hover:bg-amber-50/50 text-xs md:text-sm font-medium transition-all text-slate-700 flex flex-col items-center justify-center space-y-1.5">
+                                <i data-lucide="cpu" class="w-5 h-5 text-amber-500"></i>
+                                <span>공학/IT 계열</span>
+                            </button>
+                            <button onclick="selectCategory('의학/보건', this)" class="category-btn py-3 px-3 rounded-xl border border-amber-100 hover:border-amber-300 hover:bg-amber-50/50 text-xs md:text-sm font-medium transition-all text-slate-700 flex flex-col items-center justify-center space-y-1.5">
+                                <
